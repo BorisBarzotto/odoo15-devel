@@ -1,0 +1,13 @@
+# PostgreSQL data (¡Nunca subir esto!)
+postgresql/
+data/
+
+# Odoo temporales
+*.pyc
+__pycache__/
+/config/session/
+/config/filestore/
+
+# OS temporales
+.DS_Store
+Thumbs.db
