@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="snippet_catalogo_productos_template" name="Catálogo de Productos">
+        <section class="s_catalogo_productos" data-name="Catálogo de Productos" data-snippet="s_catalogo_productos">
+            <div class="container">
+                <h2 class="text-center mb-5">Catálogo de Productos</h2>
+                
+                <!-- Barra de búsqueda y filtros -->
+                <div class="row mb-4">
+                    <div class="col-md-12 mb-3">
+                        <div class="input-group">
+                            <input type="text" class="form-control o_catalogo_search" placeholder="Buscar productos..." />
+                            <div class="input-group-append">
+                                <button class="btn btn-outline-secondary" type="button">
+                                    <i class="fa fa-search"/> Buscar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3 mb-md-0">
+                        <label class="small text-muted mb-1 d-block">Filtro</label>
+                        <select class="form-control o_catalogo_filter_select">
+                            <option value="all" selected="selected">Todos los productos</option>
+                            <option value="destacados">Solo destacados</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3 mb-md-0">
+                        <label class="small text-muted mb-1 d-block">Categoría</label>
+                        <select class="form-control o_catalogo_categoria_select">
+                            <option value="" selected="selected">Todas las categorías</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3 mb-md-0">
+                        <label class="small text-muted mb-1 d-block">Tags <small>(Mantén Ctrl/Cmd para seleccionar múltiples)</small></label>
+                        <select class="form-control o_catalogo_tag_select" multiple="multiple" size="3">
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="small text-muted mb-1 d-block">Ordenar por</label>
+                        <select class="form-control o_catalogo_order_select_frontend">
+                            <option value="id desc" selected="selected">Más recientes primero</option>
+                            <option value="name asc">Nombre (A-Z)</option>
+                            <option value="name desc">Nombre (Z-A)</option>
+                            <option value="create_date desc">Fecha de creación (nuevos primero)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Grid de productos -->
+                <div class="row o_catalogo_productos_grid"></div>
+                
+                <!-- Paginación -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <nav class="o_catalogo_pagination" aria-label="Paginación">
+                            <ul class="pagination justify-content-center"></ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippet_catalogo_productos_options" inherit_id="website.snippets">
+        <xpath expr="//div[@id='snippet_effect']//div[@class='o_panel_body']" position="inside">
+            <t t-snippet="catalogo_productos.snippet_catalogo_productos_template"
+               t-thumbnail="/website/static/src/img/snippets_thumbs/s_text_image.svg"/>
+        </xpath>
+    </template>
+
+</odoo>

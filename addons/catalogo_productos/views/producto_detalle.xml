@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="producto_detalle_template" name="Detalle de Producto">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure oe_empty">
+                <div class="container mt-5 mb-5">
+                    <div class="mb-4">
+                        <a href="/" class="btn btn-link text-muted">
+                            <i class="fa fa-arrow-left"/> Volver al catálogo
+                        </a>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <!-- Galería de imágenes -->
+                            <div class="o_producto_detalle_gallery">
+                                <!-- Imagen principal -->
+                                <div class="o_producto_detalle_main_image_wrapper">
+                                    <img t-if="imagenes and len(imagenes) > 0" 
+                                         t-attf-src="{{ imagenes[0]['url'] }}" 
+                                         t-att-alt="producto.name"
+                                         class="o_producto_detalle_main_image"
+                                         id="o_producto_main_image"
+                                         loading="eager"/>
+                                    <img t-if="not imagenes or len(imagenes) == 0" 
+                                         src="/web/static/img/placeholder.png" 
+                                         t-att-alt="producto.name"
+                                         class="o_producto_detalle_main_image"
+                                         id="o_producto_main_image"/>
+                                </div>
+                                
+                                <!-- Miniaturas (si hay más de una imagen) -->
+                                <div t-if="imagenes and len(imagenes) > 1" class="o_producto_detalle_thumbnails">
+                                    <div t-foreach="imagenes" t-as="imagen" class="o_producto_detalle_thumbnail_wrapper" t-att-data-image-index="imagen_index0">
+                                        <img t-attf-src="{{ imagen['url'] }}" 
+                                             t-att-alt="producto.name"
+                                             class="o_producto_detalle_thumbnail"
+                                             t-att-data-image-url="imagen['url']"
+                                             loading="lazy"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <h1 class="o_producto_detalle_title mb-4" t-field="producto.name"/>
+                            
+                            <!-- Atributos del producto -->
+                            <div t-if="atributos and len(atributos) > 0" class="mb-4">
+                                <h3 class="mb-3">Especificaciones</h3>
+                                <div class="o_producto_atributos">
+                                    <div t-foreach="atributos" t-as="atributo" class="o_producto_atributo_item">
+                                        <div class="o_producto_atributo_label">
+                                            <strong t-esc="atributo['name']"/>
+                                        </div>
+                                        <div class="o_producto_atributo_value">
+                                            <span t-esc="atributo['valores_str']"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Variantes del producto -->
+                            <div t-if="variantes and len(variantes) > 0" class="mb-4">
+                                <h3 class="mb-3">Variantes Disponibles</h3>
+                                <div class="o_producto_variantes">
+                                    <div t-foreach="variantes" t-as="variante" class="card mb-2">
+                                        <div class="card-body">
+                                            <h5 class="card-title mb-2" t-esc="variante['name']"/>
+                                            <div t-if="variante['atributos'] and len(variante['atributos']) > 0" class="mb-2">
+                                                <small class="text-muted" t-esc="variante['atributos_str']"/>
+                                            </div>
+                                            <div t-if="variante['barcode']" class="mb-1">
+                                                <small><strong>Código de barras:</strong> <span t-esc="variante['barcode']"/></small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div t-if="description_sale" class="mb-4">
+                                <h3 class="mb-3">Descripción</h3>
+                                <div t-field="producto.description_sale" class="o_producto_detalle_description"/>
+                            </div>
+                            
+                            <div t-if="description" class="mb-4">
+                                <h3 class="mb-3">Información Adicional</h3>
+                                <div t-field="producto.description" class="o_producto_detalle_description"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <script>
+                <![CDATA[
+                (function() {
+                    // Marcar la primera miniatura como activa
+                    var thumbnails = document.querySelectorAll('.o_producto_detalle_thumbnail_wrapper');
+                    if (thumbnails.length > 0) {
+                        thumbnails[0].classList.add('active');
+                    }
+                    
+                    // Agregar eventos de clic a las miniaturas
+                    thumbnails.forEach(function(thumbnail) {
+                        thumbnail.addEventListener('click', function() {
+                            var img = this.querySelector('.o_producto_detalle_thumbnail');
+                            if (img && img.dataset.imageUrl) {
+                                // Cambiar imagen principal
+                                var mainImage = document.getElementById('o_producto_main_image');
+                                if (mainImage) {
+                                    mainImage.src = img.dataset.imageUrl;
+                                }
+                                
+                                // Actualizar estado activo
+                                thumbnails.forEach(function(t) {
+                                    t.classList.remove('active');
+                                });
+                                this.classList.add('active');
+                            }
+                        });
+                    });
+                })();
+                ]]>
+            </script>
+        </t>
+    </template>
+</odoo>
